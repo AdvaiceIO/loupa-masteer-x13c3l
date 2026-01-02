@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stoppe Grübeln, starte Achtsamkeit: Dein täglicher Reset in nur 10 Minuten.">
+  <title>Masteer</title>
+  <link rel="icon" href="https://app.loupa.ai/lovable-uploads/74e35cca-d461-4e91-bc62-5df9b90a77fe.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --secondary: #f8fafc;
+      --accent: #8b5cf6;
+      --bg: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --radius: 16px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    .animate-in {
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      border: none;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--secondary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 70% 30%, var(--primary-light) 0%, transparent 50%);
+      opacity: 0.1;
+    }
+    
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .hero-text h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--text), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-text p {
+      font-size: 1.25rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: white;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+    
+    .hero-feature-icon {
+      color: var(--primary);
+      font-weight: bold;
+    }
+    
+    .hero-image {
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .hero-image img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .hero-image-placeholder {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--secondary), var(--primary-light));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    /* Benefits Section */
+    .benefits {
+      padding: 100px 0;
+      background: white;
+    }
+    
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    
+    .benefit-card {
+      padding: 40px 32px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      text-align: center;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .benefit-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    
+    .benefit-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    
+    .benefit-desc {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    
+    /* Feature Sections */
+    .feature-section {
+      padding: 100px 0;
+    }
+    
+    .feature-section:nth-child(even) {
+      background: var(--secondary);
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .feature-grid.reverse {
+      direction: rtl;
+    }
+    
+    .feature-grid.reverse > * {
+      direction: ltr;
+    }
+    
+    .feature-content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    
+    .feature-content p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    .feature-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    
+    .feature-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+    }
+    
+    /* FAQ Section */
+    .faq-section {
+      padding: 100px 0;
+      background: white;
+    }
+    
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-item {
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .faq-toggle {
+      display: none;
+    }
+    
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    
+    .faq-question:hover {
+      color: var(--primary);
+    }
+    
+    .faq-icon {
+      font-size: 1.5rem;
+      font-weight: 300;
+      transition: transform 0.3s ease;
+    }
+    
+    .faq-toggle:checked + .faq-question .faq-icon {
+      transform: rotate(45deg);
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    
+    .faq-toggle:checked ~ .faq-answer {
+      max-height: 500px;
+      padding-bottom: 24px;
+    }
+    
+    .faq-answer p {
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+    
+    /* Detail Section */
+    .detail-section {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+    }
+    
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .detail-content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    
+    .detail-content p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    .detail-image img {
+      width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .detail-image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    
+    /* Icon Features */
+    .icon-features-section {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+    
+    .icon-features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    
+    .icon-feature {
+      text-align: center;
+      padding: 32px 20px;
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    
+    .icon-feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    
+    .icon-feature h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .icon-feature p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* Target Audience */
+    .audience-section {
+      padding: 100px 0;
+      background: white;
+    }
+    
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .audience-content h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    
+    .audience-content > p {
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+    
+    .audience-list {
+      list-style: none;
+    }
+    
+    .audience-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 1.05rem;
+    }
+    
+    .check-icon {
+      color: var(--primary);
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .audience-image {
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      border-radius: var(--radius);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+    
+    /* Testimonials */
+    .testimonials-section {
+      padding: 100px 0;
+      background: var(--secondary);
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    
+    .testimonial-card {
+      background: white;
+      padding: 40px 32px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    .testimonial-avatar {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    
+    .testimonial-stars {
+      color: #fbbf24;
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+    
+    .testimonial-quote {
+      font-style: italic;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    
+    .testimonial-author strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    
+    .testimonial-author span {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+    
+    /* Final CTA */
+    .final-cta {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--text), #1a1a2e);
+      color: white;
+      text-align: center;
+    }
+    
+    .final-cta h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    
+    .final-cta p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .price-tag {
+      display: inline-block;
+      font-size: 3rem;
+      font-weight: 800;
+      margin: 32px 0;
+      padding: 16px 48px;
+      background: rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    
+    .final-cta .btn-primary {
+      font-size: 1.25rem;
+      padding: 20px 48px;
+      animation: pulse 2s infinite;
+    }
+    
+    /* Footer */
+    .footer {
+      padding: 40px 0;
+      background: var(--text);
+      color: white;
+      text-align: center;
+    }
+    
+    .footer p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+    
+    .footer a {
+      color: white;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    
+    .footer a:hover {
+      opacity: 1;
+    }
+    
+    /* Sticky Mobile CTA */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      background: white;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+    
+    .sticky-cta .btn {
+      width: 100%;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .icon-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-content,
+      .feature-grid,
+      .detail-grid,
+      .audience-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      
+      .feature-grid.reverse {
+        direction: ltr;
+      }
+      
+      .hero-image {
+        order: -1;
+      }
+      
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .sticky-cta {
+        display: block;
+      }
+      
+      .final-cta {
+        padding-bottom: 140px;
+      }
+      
+      .hero {
+        min-height: auto;
+        padding: 60px 0;
+      }
+      
+      section {
+        padding: 60px 0;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .icon-features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .btn {
+        padding: 14px 24px;
+        font-size: 16px;
+      }
+      
+      .price-tag {
+        font-size: 2rem;
+        padding: 12px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text animate-in">
+          <h1>Den Overthinking-Zyklus durchbrechen. 28 Tage Achtsamkeit.</h1>
+          <p>Stoppe Grübeln, starte Achtsamkeit: Dein täglicher Reset in nur 10 Minuten.</p>
+          <div class="hero-features">
+            <div class="hero-feature"><span class="hero-feature-icon">✓</span> Interaktiver PDF-Leitfaden</div><div class="hero-feature"><span class="hero-feature-icon">✓</span> Wissenschaftlich fundiert</div><div class="hero-feature"><span class="hero-feature-icon">✓</span> Unter 10 Minuten täglich</div>
+          </div>
+          <a href="https://advaice.io" class="btn btn-primary">Jetzt kaufen →</a>
+        </div>
+        <div class="hero-image">
+          <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/masteer-x13c3l/hero.png" alt="Masteer" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits">
+    <div class="container">
+      <h2 class="section-title">Deine Vorteile</h2>
+      <div class="benefits-grid">
+        
+    <div class="benefit-card" style="animation-delay: 0s">
+      <div class="benefit-icon">⚡</div>
+      <h3 class="benefit-title">Weniger Stress, mehr Ruhe</h3>
+      <p class="benefit-desc">Lerne, wie du Stressmomente schnell auflöst und innere Ruhe findest.</p>
+    </div>
+  
+    <div class="benefit-card" style="animation-delay: 0.1s">
+      <div class="benefit-icon">🎯</div>
+      <h3 class="benefit-title">Klarheit statt Grübeln</h3>
+      <p class="benefit-desc">Befreie deinen Geist von überflüssigen Gedanken und gewinne Fokus zurück.</p>
+    </div>
+  
+    <div class="benefit-card" style="animation-delay: 0.2s">
+      <div class="benefit-icon">💎</div>
+      <h3 class="benefit-title">Einfache Gewohnheiten aufbauen</h3>
+      <p class="benefit-desc">Integriere mühelos Achtsamkeit in deinen Alltag, ohne großen Zeitaufwand.</p>
+    </div>
+  
+    <div class="benefit-card" style="animation-delay: 0.30000000000000004s">
+      <div class="benefit-icon">🚀</div>
+      <h3 class="benefit-title">Tägliche Erdung finden</h3>
+      <p class="benefit-desc">Fühle dich geerdeter und präsenter, auch wenn der Alltag turbulent ist.</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Section 1 -->
+  <section class="feature-section">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-content animate-in">
+          <h2>Interaktiv & Kurz: Keine lange Lektüre</h2>
+          <p>Dies ist kein typisches Buch. Der Fokus liegt auf kurzen, textbasierten Aufgaben, die dich aktiv beteiligen. Maximal 10 Minuten pro Tag – perfekt für deinen vollen Terminkalender, da du Achtsamkeit sofort in die Tat umsetzen kannst.</p>
+        </div>
+        <div class="feature-image">
+          <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/masteer-x13c3l/feature1.png" alt="Interaktiv & Kurz: Keine lange Lektüre" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Section 2 -->
+  <section class="feature-section">
+    <div class="container">
+      <div class="feature-grid reverse">
+        <div class="feature-content animate-in">
+          <h2>Wissenschaft trifft Alltag: Effektive Gewohnheitsbildung</h2>
+          <p>Das Workbook verbindet bewährte Strategien zur Gewohnheitsbildung mit praktischen Achtsamkeitsübungen. Jede Übung ist darauf ausgelegt, dir zu helfen, mentale Belastungen zu reduzieren und eine nachhaltige Praxis aufzubauen, ohne dich zu überfordern.</p>
+        </div>
+        <div class="feature-image">
+          <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/masteer-x13c3l/feature2.png" alt="Wissenschaft trifft Alltag: Effektive Gewohnheitsbildung" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2 class="section-title">Häufige Fragen</h2>
+      <div class="faq-container">
+        
+    <div class="faq-item">
+      <input type="checkbox" id="faq-0" class="faq-toggle">
+      <label for="faq-0" class="faq-question">
+        <span>Ist das nur ein weiteres Journal?</span>
+        <span class="faq-icon">+</span>
+      </label>
+      <div class="faq-answer">
+        <p>Nein, es ist mehr! Es kombiniert wissenschaftliche Strategien zur Gewohnheitsbildung mit kurzen, interaktiven Textaufgaben, die weniger als 10 Minuten pro Tag in Anspruch nehmen.</p>
+      </div>
+    </div>
+  
+    <div class="faq-item">
+      <input type="checkbox" id="faq-1" class="faq-toggle">
+      <label for="faq-1" class="faq-question">
+        <span>Brauche ich viel Zeit dafür?</span>
+        <span class="faq-icon">+</span>
+      </label>
+      <div class="faq-answer">
+        <p>Definitiv nicht. Jede täglich Aufgabe dauert 10 Minuten oder weniger. Es ist perfekt für beschäftigte Menschen, die schnelle und effektive Methoden suchen.</p>
+      </div>
+    </div>
+  
+    <div class="faq-item">
+      <input type="checkbox" id="faq-2" class="faq-toggle">
+      <label for="faq-2" class="faq-question">
+        <span>Für wen ist es am besten geeignet?</span>
+        <span class="faq-icon">+</span>
+      </label>
+      <div class="faq-answer">
+        <p>Es ist ideal für Overthinker, vielbeschäftigte Berufstätige, Studenten oder pflegende Angehörige, die unter hohem mentalem Stress leiden und Achtsamkeit in den Alltag integrieren möchten.</p>
+      </div>
+    </div>
+  
+    <div class="faq-item">
+      <input type="checkbox" id="faq-3" class="faq-toggle">
+      <label for="faq-3" class="faq-question">
+        <span>Handelt es sich um ein physisches Produkt?</span>
+        <span class="faq-icon">+</span>
+      </label>
+      <div class="faq-answer">
+        <p>Nein, 'The Daily Reset Workbook' ist ein digitales PDF-Produkt, das du sofort nach dem Kauf herunterladen und auf deinen Geräten nutzen kannst.</p>
+      </div>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Detail Section -->
+  <section class="detail-section">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="detail-content animate-in">
+          <h2>Warum 'The Daily Reset Workbook' wählen?</h2>
+          <p>Dieses Workbook ist speziell für Overthinker konzipiert, die sich nach mentaler Klarheit sehnen. Es bietet eine sanfte, aber effektive Möglichkeit, Achtsamkeit zu verkörpern, statt nur darüber zu lesen. Mit täglichen, interaktiven Übungen, die sofort anwendbar sind, hilft es dir, Stress zu reduzieren und eine Routine zu entwickeln, die langfristig zu mehr Gelassenheit führt – selbst in einem hektischen Alltag.</p>
+        </div>
+        <div class="detail-image">
+          <div class="detail-image-placeholder">📖</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Icon Features Section -->
+  <section class="icon-features-section">
+    <div class="container">
+      <div class="icon-features-grid">
+        
+    <div class="icon-feature" style="animation-delay: 0s">
+      <div class="icon-feature-icon">✓</div>
+      <h4>Tägliche Reset-Check-ins</h4>
+      <p>Kurze Impulse für den Start in den Tag.</p>
+    </div>
+  
+    <div class="icon-feature" style="animation-delay: 0.1s">
+      <div class="icon-feature-icon">★</div>
+      <h4>Geführte Reflexionen</h4>
+      <p>Angeleitete Übungen zur Selbstwahrnehmung.</p>
+    </div>
+  
+    <div class="icon-feature" style="animation-delay: 0.2s">
+      <div class="icon-feature-icon">◆</div>
+      <h4>Fokus-Trigger</h4>
+      <p>Schnelle Techniken, um den Geist zu zentrieren.</p>
+    </div>
+  
+    <div class="icon-feature" style="animation-delay: 0.30000000000000004s">
+      <div class="icon-feature-icon">●</div>
+      <h4>Körperwahrnehmungsübungen</h4>
+      <p>Einfache Übungen für mehr Präsenz.</p>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience Section -->
+  <section class="audience-section">
+    <div class="container">
+      <div class="audience-grid">
+        <div class="audience-content animate-in">
+          <h2>Für wen ist das perfekt?</h2>
+          <p>Wenn du dich in einer oder mehrerer der folgenden Aussagen wiederfindest, ist 'The Daily Reset Workbook' genau das Richtige für dich:</p>
+          <ul class="audience-list">
+            <li><span class="check-icon">✓</span> Berufstätige, die sich oft gestresst fühlen</li><li><span class="check-icon">✓</span> Studenten mit hohem Leistungsdruck</li><li><span class="check-icon">✓</span> Eltern oder Pflegende mit hoher mentaler Belastung</li><li><span class="check-icon">✓</span> Jeder, der zum Overthinking neigt und mentale Klarheit sucht</li>
+          </ul>
+        </div>
+        <div class="audience-image">
+          👥
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2 class="section-title">Das sagen unsere Kunden</h2>
+      <div class="testimonials-grid">
+        
+    <div class="testimonial-card">
+      <div class="testimonial-avatar">
+        <div class="avatar-placeholder">A</div>
+      </div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Endlich eine Achtsamkeitsübung, die ich in meinen vollen Terminkalender integrieren kann. Die 10 Minuten am Tag machen einen echten Unterschied!"</p>
+      <div class="testimonial-author">
+        <strong>Anna M.</strong>
+        <span>Unternehmerin</span>
+      </div>
+    </div>
+  
+    <div class="testimonial-card">
+      <div class="testimonial-avatar">
+        <div class="avatar-placeholder">T</div>
+      </div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Als Overthinker hat mir dieses Workbook geholfen, meine Gedanken zu ordnen und mehr Fokus zu finden. Absolut empfehlenswert!"</p>
+      <div class="testimonial-author">
+        <strong>Thomas K.</strong>
+        <span>Marketingexperte</span>
+      </div>
+    </div>
+  
+    <div class="testimonial-card">
+      <div class="testimonial-avatar">
+        <div class="avatar-placeholder">S</div>
+      </div>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">"Die einfachen Übungen sind so wirkungsvoll. Ich fühle mich viel geerdeter und weniger gestresst, seit ich 'The Daily Reset' nutze."</p>
+      <div class="testimonial-author">
+        <strong>Sarah L.</strong>
+        <span>Geschäftsinhaberin</span>
+      </div>
+    </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Jetzt starten!</h2>
+      <p>Erlebe mehr Ruhe und Klarheit in deinem Alltag für nur</p>
+      <div class="price-tag">9.95 $</div>
+      <br><br>
+      <a href="https://advaice.io" class="btn btn-primary">Jetzt kaufen →</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Masteer. Erstellt mit <a href="https://loupa.ai" target="_blank">Loupa</a></p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA -->
+  <div class="sticky-cta">
+    <a href="https://advaice.io" class="btn btn-primary">Jetzt kaufen - 9.95 $</a>
+  </div>
+
+  <script>
+    // Simple intersection observer for animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      document.querySelectorAll('.animate-in, .benefit-card, .icon-feature').forEach(el => {
+        el.style.animationPlayState = 'paused';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
